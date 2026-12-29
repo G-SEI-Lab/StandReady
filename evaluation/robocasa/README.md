@@ -21,10 +21,10 @@ Keep the kitchen assets writable. RoboCasa creates temporary XML files while loa
 
 ## Check one prediction
 
-Provide a trusted [StandReady training checkpoint](../../README.md#outputs-and-resume), the matching visual backbone and processor from [backbone setup](../../README.md#instructblip), and the training robot geometry JSON. A compact inference export with embedded geometry also works. Use `--geometry PATH` to override the default `data/dataset/robot_geometry.json` or embedded geometry. The evaluator reads the architecture and asset paths from [the training config](../../conf/standready.yaml) unless you specify `--config PATH`.
+Download and verify the [main experiment checkpoint](../../README.md#pretrained-weights) and prepare the [InstructBLIP backbone and processor](../../README.md#instructblip). The released checkpoint includes robot geometry for all three arms. To use your own [training checkpoint](../../README.md#outputs-and-resume), set `CKPT` to its path and provide `data/dataset/robot_geometry.json` or pass `--geometry PATH`. The evaluator reads the architecture and asset paths from [the training config](../../conf/standready.yaml) unless you specify `--config PATH`.
 
 ```bash
-CKPT=runs/standready/standready_best_macro_pearson.pt
+CKPT=assets/standready.pt
 python -m evaluation.robocasa predict --checkpoint "$CKPT" \
   --task CloseDrawer --arm Panda --limit 1 --output outputs/check
 ```
@@ -42,7 +42,7 @@ python -m evaluation.robocasa run --checkpoint "$CKPT" --policy "$POLICY" \
 python -m evaluation.robocasa score --task CloseDrawer --arm Panda --limit 1 --output outputs/one
 ```
 
-By default, the simulator generates a seeded kitchen and searches the configured viewpoints. For the **paper protocol**, supply the frozen episode archive with `--scenes`. A seeded reset can change the initial view or objects. The archive, model weights and policy server are not bundled.
+By default, the simulator generates a seeded kitchen and searches the configured viewpoints. For the **paper protocol**, supply the frozen episode archive with `--scenes`. A seeded reset can change the initial view or objects. The frozen episode archive, π0.5 weights and policy server are separate from the StandReady checkpoint.
 
 ```text
 <scenes>/CloseDrawer/oldL1_S1/seed2_ep0/

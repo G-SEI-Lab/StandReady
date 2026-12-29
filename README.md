@@ -6,7 +6,29 @@ StandReady predicts where a mobile robot should stand to carry out a manipulatio
 
 *StandReady predicts a base position and orientation from the scene and instruction (left). During training, reference arm trajectories help refine the supervision for candidate standing poses (right).*
 
-This release contains **15-task multi-arm training and [RoboCasa evaluation](evaluation/robocasa/README.md)** for Panda, Kinova3, and UR5e. It uses precomputed supervision and encodes images and instructions during training. Dataset generation, online feasibility refinement, datasets, and weights are outside this release. **Training requires the prepared dataset described below.**
+This release includes **15-task multi-arm training and [RoboCasa evaluation](evaluation/robocasa/README.md)** for Panda, Kinova3, and UR5e. Training uses precomputed supervision and requires the prepared dataset described below. Dataset generation and online feasibility refinement are outside this release.
+
+## Pretrained weights
+
+Download [standready.pt](https://github.com/G-SEI-Lab/StandReady/releases/download/v1.0/standready.pt) from the main RoboCasa experiment. The checkpoint includes the standing predictor, learned query tokens, Q-Former LoRA weights and geometry for all three arms. Inference requires the frozen InstructBLIP backbone and processor, but no training dataset.
+
+From the repository root, download the checkpoint and verify its SHA-256 digest.
+
+```bash
+mkdir -p assets
+curl -fL --retry 3 -o assets/standready.pt \
+  https://github.com/G-SEI-Lab/StandReady/releases/download/v1.0/standready.pt
+echo "d26763facb93f63cc12d7c7fdfcce93a9124011ca5c0084833123f0600f9d955  assets/standready.pt" | sha256sum -c -
+```
+
+Follow the [RoboCasa installation guide](evaluation/robocasa/README.md#install) and [InstructBLIP setup](#instructblip). With the evaluation environment active, run one prediction without a manipulation policy server.
+
+```bash
+python -m evaluation.robocasa predict --checkpoint assets/standready.pt \
+  --task CloseDrawer --arm Panda --limit 1 --output outputs/check
+```
+
+Check `outputs/check/results/CloseDrawer/oldL1_S1/seed2_ep0/Panda/prediction.json` for the predicted standing position and the task's initial yaw in `target_se2`. Use a fresh output directory for each run.
 
 ## RoboCasa evaluation
 
