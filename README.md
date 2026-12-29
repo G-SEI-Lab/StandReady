@@ -6,9 +6,13 @@ StandReady predicts where a mobile robot should stand to carry out a manipulatio
 
 *StandReady predicts a base position and orientation from the scene and instruction (left). During training, reference arm trajectories help refine the supervision for candidate standing poses (right).*
 
-This release contains the **15-task multi-arm training recipe** for Panda, Kinova3, and UR5e. It uses precomputed supervision and encodes images and instructions during training. Dataset generation, online feasibility refinement, simulator evaluation, datasets, and weights are outside this release. **Training requires the prepared dataset described below.**
+This release contains **15-task multi-arm training and [RoboCasa evaluation](evaluation/robocasa/README.md)** for Panda, Kinova3, and UR5e. It uses precomputed supervision and encodes images and instructions during training. Dataset generation, online feasibility refinement, datasets, and weights are outside this release. **Training requires the prepared dataset described below.**
 
-## Environment
+## RoboCasa evaluation
+
+Use a separate Python 3.11 environment with the [RoboCasa requirements](evaluation/robocasa/requirements.txt). The [evaluation guide](evaluation/robocasa/README.md) covers a single standing prediction, closed-loop manipulation with an external π0.5 policy, and success-rate reporting for all 2,130 trials.
+
+## Training environment
 
 The reference environment uses Linux, Python 3.10, PyTorch 2.4.1 with CUDA 12.4, and NVIDIA GPUs with BF16 support. The default launcher uses four GPUs on one host with NCCL. The PointNet++ operations are implemented in PyTorch.
 

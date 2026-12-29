@@ -1,0 +1,20 @@
+version: 1
+embodiments:
+  PandaOmronT0:
+    arm: Panda
+    base: OmronMobileBase
+    gripper: PandaGripper
+    torso_qpos: 0.0
+    init_arm_qpos: [-0.01612974, -1.03446714, -0.02397936, -2.27550888, 0.03932365, 1.51639493, 0.69615947]
+  Kinova3OmronT0:
+    arm: Kinova3
+    base: OmronMobileBase
+    gripper: PandaGripper
+    torso_qpos: 0.0
+    init_arm_qpos: [0.0, 0.65, 0.0, 1.89, 0.0, 0.6, -1.5707963267948966]
+  UR5eOmronT0:
+    arm: UR5e
+    base: OmronMobileBase
+    gripper: PandaGripper
+    torso_qpos: 0.0
+    init_arm_qpos: [0.0, -2.1, 1.425, 0.8495329251994328, 1.5707963267948966, 1.5707963267948966]

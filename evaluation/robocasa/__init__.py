@@ -1,0 +1,1 @@
+"""RoboCasa evaluation for StandReady."""

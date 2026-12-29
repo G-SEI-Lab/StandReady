@@ -1,0 +1,19 @@
+# Python 3.11. Use a separate environment from training.
+# The controller and robot composition code require a revision after the v1.5.2 tag.
+-e git+https://github.com/ARISE-Initiative/robosuite.git@5ce6643f3092639d08f7b0f90ed1c6a84f50552c#egg=robosuite
+-e git+https://github.com/robocasa/robocasa.git@8f3c96ec8d1bfcd8126cad2bca887da98d30e997#egg=robocasa
+mujoco==3.3.1
+numpy==2.2.5
+open3d==0.19.0
+torch==2.7.1
+torchvision==0.22.1
+transformers==4.53.2
+tokenizers==0.21.4
+huggingface-hub==0.36.2
+sentencepiece>=0.2
+protobuf==4.25.8
+omegaconf>=2.3,<2.4
+pillow>=10
+PyYAML>=6
+msgpack>=1.0.5
+websockets>=15,<17
