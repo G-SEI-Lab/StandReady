@@ -12,6 +12,8 @@ This release includes **15-task multi-arm training and [RoboCasa evaluation](eva
 
 ## Pretrained weights
 
+**For non-commercial academic research only.** See the [model weights license](WEIGHTS_LICENSE.md) before downloading.
+
 Download [standready.pt](https://github.com/G-SEI-Lab/StandReady/releases/download/v1.0/standready.pt) from the main RoboCasa experiment. The checkpoint includes the standing predictor, learned query tokens, Q-Former LoRA weights and geometry for all three arms. Inference requires the frozen InstructBLIP backbone and processor, but no training dataset.
 
 From the repository root, download the checkpoint and verify its SHA-256 digest.
@@ -129,4 +131,26 @@ Use a new experiment name for a fresh run. To resume the four-GPU example at the
 
 ```bash
 CUDA_VISIBLE_DEVICES=0,1,2,3 NPROC_PER_NODE=4 bash train.sh resume=true
+```
+
+## License
+
+The StandReady source code is available under the [MIT License](LICENSE). The released [model weights](WEIGHTS_LICENSE.md) are licensed separately for **non-commercial academic research only**.
+
+Third-party code, pretrained models and datasets retain their own terms. See the [third-party notices](THIRD_PARTY_NOTICES.md) and the [InstructBLIP model card](https://huggingface.co/Salesforce/instructblip-vicuna-7b).
+
+## Citation
+
+If you use StandReady in your research, please cite [our paper](https://arxiv.org/abs/2612.44096).
+
+```bibtex
+@misc{wu2026wheretostand,
+  title         = {Where to Stand for Manipulation: Affordance Prediction and Feasibility-Guided Standing Refinement for Last-Meter Mobile Manipulation},
+  author        = {Wu, Zehao and Chen, Shoubin and Wu, Xiandong and Zhang, Kai and Li, Qingquan},
+  year          = {2026},
+  eprint        = {2612.44096},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.44096}
+}
 ```
