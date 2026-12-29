@@ -1,5 +1,7 @@
 # StandReady
 
+[![Paper on arXiv](https://img.shields.io/badge/arXiv-2612.44096-b31b1b.svg)](https://arxiv.org/abs/2612.44096)
+
 StandReady predicts where a mobile robot should stand to carry out a manipulation instruction. It takes an egocentric image, scene and floor point clouds, language, and robot geometry as input. It predicts a standing score, yaw, and yaw validity at each floor point.
 
 [![StandReady framework showing standing affordance prediction on the left and feasibility-guided refinement on the right](docs/framework.png)](docs/framework.png)
