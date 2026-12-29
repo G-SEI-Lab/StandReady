@@ -1,0 +1,87 @@
+save_dir: runs
+exp_name: standready
+seed: 42
+device: cuda:0
+resume: false
+resume_checkpoint_path: null
+batch_size: 84
+eval_batch_size: 84
+accum_steps: 2
+lr: 0.0008
+decay_rate: 0.0001
+total_epoch: 16
+warmup_epochs: 1
+warmup_start_factor: 0.1
+eta_min: 1.0e-06
+max_grad_norm: 1.0
+use_amp: false
+num_workers: 8
+eval_num_workers: 8
+prefetch_factor: 2
+persistent_workers: true
+worker_start_method: forkserver
+pin_memory: true
+deterministic_algorithms: false
+distributed:
+  enabled: true
+  timeout_minutes: 30
+  sync_batchnorm: true
+  find_unused_parameters: false
+model:
+  N_p: 64
+  emb_dim: 512
+  q_dim: 768
+  max_joints: 7
+  num_heads: 8
+  num_global_instr_layers: 2
+  num_floor_context_layers: 8
+  mlp_ratio: 4.0
+  drop: 0.1
+  structure_dim: 128
+  structure_layers: 2
+  structure_heads: 4
+data:
+  data_root: data/dataset
+  global_num_points: 16384
+  floor_num_points: 8192
+  train_sample_ids: null
+  eval_sample_ids: null
+  verify_hashes: true
+  random_subsample: true
+loss:
+  smooth_l1_beta: 1.0
+  angle_weight: 1.0
+  valid_weight: 0.2
+logging:
+  log_interval: 50
+  wandb_per_arm: true
+  wandb_per_task_arm: true
+wandb:
+  enabled: false
+  project: StandReady
+  entity: null
+  mode: online
+debug:
+  train_sources: 0
+  eval_sources: 0
+  max_train_batches: 0
+  max_eval_batches: 0
+  stop_after_epoch: 0
+micro_batch_sources: 6
+qformer:
+  bundle_path: assets/visual_qformer.pt
+  bundle_sha256: 995df840af9b1f3d39dbaf65730a1e18617ef475af8a02589a15d9d0e557fe88
+  processor_path: assets/processor
+  base_dtype: bfloat16
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  max_text_length: 128
+  lora_lr: 5.0e-05
+  query_lr: 0.0001
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/${exp_name}/rank_${oc.env:LOCAL_RANK,0}
